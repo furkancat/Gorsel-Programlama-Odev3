@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FurkanCAT_23010310022_Odev3.GorevDetay"
+             Title="Görev Detay">
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <Label Text="Görev:" />
+        <Entry x:Name="txtBaslik" Placeholder="Görev başlığı" />
+
+        <Label Text="Detay:" />
+        <Editor x:Name="txtDetay" Placeholder="Görev detayı" AutoSize="TextChanges" />
+
+        <Label Text="Tarih:" />
+        <DatePicker x:Name="dpTarih" />
+
+        <Label Text="Saat:" />
+        <TimePicker x:Name="tpSaat" />
+
+        <HorizontalStackLayout Spacing="12" Margin="0,12,0,0">
+            <Button Text="Tamam" Clicked="Tamam_Clicked" />
+            <Button Text="İptal" Clicked="Iptal_Clicked" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>

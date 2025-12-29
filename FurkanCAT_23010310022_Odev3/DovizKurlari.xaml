@@ -1,0 +1,49 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FurkanCAT_23010310022_Odev3.DovizKurlari"
+             Title="Döviz Kurları">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🔄" Clicked="OnRefreshClicked"/>
+    </ContentPage.ToolbarItems>
+
+
+    <ScrollView>
+    <VerticalStackLayout Margin="20" Spacing="12">
+
+        <Label x:Name="lblDate"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Text="Güncel Kurlar - Tarih:" />
+
+        <ActivityIndicator x:Name="loadingIndicator"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="Blue"
+                           HorizontalOptions="Center" />
+
+        <CollectionView x:Name="KurlarList">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="2*,*,*,*" Padding="5" BackgroundColor="Orange">
+                    <Label Grid.Column="0" Text="Tür" FontAttributes="Bold"/>
+                    <Label Grid.Column="1" Text="Alış" FontAttributes="Bold"/>
+                    <Label Grid.Column="2" Text="Satış" FontAttributes="Bold"/>
+                    <Label Grid.Column="3" Text="Fark" FontAttributes="Bold"/>
+                </Grid>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="2*,*,*,*" Padding="5">
+                        <Label Grid.Column="0" Text="{Binding Kur}" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="{Binding Alis}" />
+                        <Label Grid.Column="2" Text="{Binding Satis}" />
+                        <Label Grid.Column="3" Text="{Binding Degisim}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

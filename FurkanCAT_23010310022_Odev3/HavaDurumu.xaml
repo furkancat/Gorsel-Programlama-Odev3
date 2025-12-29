@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FurkanCAT_23010310022_Odev3.HavaDurumu"
+             Title="Hava Durumu"
+             Unloaded="ContentPage_Unloaded">
+    
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🔄" Clicked="UpdateAllClicked" />
+        <ToolbarItem Text="➕" Clicked="SehirEkleClicked" />
+    </ContentPage.ToolbarItems>
+
+    <CollectionView x:Name="lstSehirler">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Border>
+                    <VerticalStackLayout>
+                        <Label Text="{Binding sehirAdi}" FontSize="20" HorizontalOptions="Center" FontAttributes="Bold" />
+
+                        <Grid RowDefinitions="Auto, Auto" Margin="10" ColumnDefinitions="*,2.5*,Auto,Auto" ColumnSpacing="10">
+                            <Button Text="🔄" Grid.Column="2" CommandParameter="{Binding}" Clicked="UpdateClicked" Background="Transparent"/>
+                            <Button Text="❌" Grid.Column="3" CommandParameter="{Binding}" Clicked="SilClicked" Background="Transparent" />
+
+                            <Label Text="Anlık" VerticalTextAlignment="Center" Grid.Row="0" Grid.Column="0" HorizontalOptions="Center"/>
+                            <Label Text="5 Günlük Tahmin" VerticalTextAlignment="Center" Grid.Row="0" Grid.Column="1" HorizontalOptions="Center"/>
+                            <WebView Grid.Row="1" Source="{Binding bugunUrl}" HeightRequest="120"/>
+                            <WebView Grid.Row="1" Grid.Column="1" Source="{Binding besgunUrl}" HeightRequest="120"/>
+                        </Grid>
+                            
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+    
+</ContentPage>

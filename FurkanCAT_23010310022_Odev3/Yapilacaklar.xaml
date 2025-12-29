@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FurkanCAT_23010310022_Odev3.Yapilacaklar"
+             Title="Yapılacaklar">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Ekle" Clicked="EkleClicked" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <CollectionView x:Name="lstYapilacaklar" ItemsSource="{Binding yapilacaklarItems}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Her item için kart görünümü -->
+                    <Frame Margin="8" Padding="12" BorderColor="LightGray" CornerRadius="8">
+                        <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                            <!-- Sol tarafta başlık/detay/tarih -->
+                            <VerticalStackLayout Grid.RowSpan="3" Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding Baslik}" FontAttributes="Bold" FontSize="16" TextColor="Red"/>
+                                <Label Text="{Binding Aciklama}" FontSize="14" TextColor="Gray"/>
+                                <Label Text="{Binding Tarih, StringFormat='{}{0:dd.MM.yyyy}'}" TextColor="Gray"/>
+                                <Label Text="{Binding Tarih, StringFormat='{}{0:HH\\:mm}'}"  TextColor="Gray"/>
+
+                            </VerticalStackLayout>
+
+                            <!-- Sağ üstte Düzenle ve Sil butonları -->
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6" HorizontalOptions="End">
+                                <Button Text="Düzenle" FontSize="12" Padding="6,0"
+                                        CommandParameter="{Binding}" Clicked="DuzenleClicked"/>
+                                <Button Text="Sil" FontSize="12" Padding="6,0" TextColor="Red"
+                                        CommandParameter="{Binding}" Clicked="SilClicked"/>
+                            </HorizontalStackLayout>
+
+                            <!-- Sağ altta Checkbox -->
+                            <CheckBox Grid.Row="2" Grid.Column="1"
+                                      IsChecked="{Binding TamamlandiMi}"
+                                      CheckedChanged="CheckBox_CheckedChanged"
+                                      VerticalOptions="End"
+                                      HorizontalOptions="End"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FurkanCAT_23010310022_Odev3.MainPage"
+             Title="Giriş">
+
+    <VerticalStackLayout VerticalOptions="Center" Spacing="20">
+        <StackLayout HorizontalOptions="Center" Spacing="20">
+            <Label Text="Ödev-3" FontSize="28" HorizontalOptions="Center"/>
+            <Border>
+                <Image x:Name="ProfileImage"
+                Source="profil.png"
+                HeightRequest="240"
+                WidthRequest="280"
+                Aspect="AspectFill"
+                HorizontalOptions="Center"/>
+            </Border>
+
+            <Label x:Name="NameLabel" Text="Furkan ÇAT" FontSize="28" HorizontalOptions="Center"/>
+            <Label x:Name="NumLabel" Text="23010310022" FontSize="28" HorizontalOptions="Center"/>
+            <Label Text="Bartın Üniversitesi Bilgisayar Mühendisliği Bölümü" FontSize="Medium" WidthRequest="280"/>
+        </StackLayout>
+    </VerticalStackLayout>
+
+</ContentPage>
